@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumen &mdash; Interactive Quiz &amp; Live Weather</title>
+  <meta name="description" content="A premium, glassmorphic web experience featuring an interactive quiz and real-time weather lookup." />
+
+  <!-- Google Font: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="brand">
+        <span class="brand-mark">&#9679;</span> Lumen
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active-link">Home</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#quiz" class="nav-link">Quiz</a>
+        <a href="#weather" class="nav-link">Weather</a>
+        <a href="#footer" class="nav-link">Contact</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="hero-blob blob-one"></div>
+    <div class="hero-blob blob-two"></div>
+
+    <div class="hero-content reveal">
+      <p class="eyebrow">Frontend Internship &middot; Task 03</p>
+      <h1 class="hero-title">
+        Test your mind. <br />
+        Check the sky. <br />
+        <span class="typed-wrap"><span id="typedText"></span><span class="type-cursor">|</span></span>
+      </h1>
+      <p class="hero-subtitle">
+        A single page that brings together a fully responsive layout, a five-question interactive quiz,
+        and live weather data &mdash; wrapped in a clean, glass-panelled interface.
+      </p>
+      <div class="hero-actions">
+        <a href="#quiz" class="btn btn-primary">Take the Quiz</a>
+        <a href="#weather" class="btn btn-ghost">Check Weather</a>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="features" id="features">
+    <div class="section-heading reveal">
+      <p class="eyebrow">What's inside</p>
+      <h2>Three requirements. One clean build.</h2>
+      <p class="section-sub">Every card below maps to a core deliverable of the internship brief.</p>
+    </div>
+
+    <div class="card-grid">
+      <article class="card reveal">
+        <div class="card-icon icon-violet">&#9783;</div>
+        <h3>Responsive by Design</h3>
+        <p>Fluid grid layouts and CSS media queries tuned for desktop, tablet, and mobile breakpoints.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-icon icon-cyan">&#10067;</div>
+        <h3>Interactive Quiz</h3>
+        <p>Five questions, instant feedback, a running score, and a shareable final result.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-icon icon-violet">&#9729;</div>
+        <h3>Live Weather Data</h3>
+        <p>Real-time conditions for any city on Earth, pulled straight from the wttr.in public API.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-icon icon-cyan">&#9889;</div>
+        <h3>Built for Speed</h3>
+        <p>Zero frameworks. Just semantic HTML, modern CSS, and vanilla JavaScript &mdash; no bloat.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="quiz-section" id="quiz">
+    <div class="section-heading reveal">
+      <p class="eyebrow">Sharpen up</p>
+      <h2>Interactive Quiz</h2>
+      <p class="section-sub">Five questions about the web. Pick an answer, get instant feedback, see your score.</p>
+    </div>
+
+    <div class="quiz-card reveal">
+
+      <!-- Start screen -->
+      <div class="quiz-panel" id="quizStart">
+        <div class="quiz-start-icon">&#127919;</div>
+        <h3>Ready to play?</h3>
+        <p>You'll get 5 questions. Each one has exactly one correct answer.</p>
+        <button class="btn btn-primary" id="startQuizBtn">Start Quiz</button>
+      </div>
+
+      <!-- Active question screen -->
+      <div class="quiz-panel hidden" id="quizActive">
+        <div class="quiz-top">
+          <span class="quiz-progress-label">Question <span id="qCurrent">1</span> / <span id="qTotal">5</span></span>
+          <span class="quiz-score-label">Score: <span id="qScore">0</span></span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <h3 class="quiz-question" id="questionText">Question text goes here</h3>
+
+        <div class="quiz-options" id="quizOptions"><!-- injected by JS --></div>
+
+        <button class="btn btn-primary next-btn hidden" id="nextBtn">Next Question</button>
+      </div>
+
+      <!-- Result screen -->
+      <div class="quiz-panel hidden" id="quizResult">
+        <div class="quiz-result-icon" id="resultIcon">&#127942;</div>
+        <h3>Quiz Complete</h3>
+        <p class="result-score">You scored <span id="finalScore">0</span> / <span id="finalTotal">5</span></p>
+        <p class="result-message" id="resultMessage">Nice effort!</p>
+        <button class="btn btn-primary" id="restartQuizBtn">Restart Quiz</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ WEATHER ============ -->
+  <section class="weather-section" id="weather">
+    <div class="section-heading reveal">
+      <p class="eyebrow">Live data</p>
+      <h2>Weather Lookup</h2>
+      <p class="section-sub">Powered by the free, key-less wttr.in API. Search any city in the world.</p>
+    </div>
+
+    <div class="weather-card reveal">
+      <form class="weather-search" id="weatherForm">
+        <input
+          type="text"
+          id="cityInput"
+          class="weather-input"
+          placeholder="Try &quot;Patna&quot;, &quot;Tokyo&quot;, &quot;Berlin&quot;..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn btn-primary" id="searchBtn">Search</button>
+      </form>
+
+      <!-- Loading spinner -->
+      <div class="weather-loading hidden" id="weatherLoading">
+        <div class="spinner"></div>
+        <p>Fetching live conditions&hellip;</p>
+      </div>
+
+      <!-- Error state -->
+      <div class="weather-error hidden" id="weatherError">
+        <p id="weatherErrorText">City not found. Check the spelling and try again.</p>
+      </div>
+
+      <!-- Result -->
+      <div class="weather-result hidden" id="weatherResult">
+        <div class="weather-main">
+          <div>
+            <h3 id="cityName">City</h3>
+            <p class="weather-desc" id="weatherDesc">Description</p>
+          </div>
+          <div class="weather-temp" id="weatherTemp">--&deg;C</div>
+        </div>
+
+        <div class="weather-stats">
+          <div class="stat-chip">
+            <span class="stat-label">Feels Like</span>
+            <span class="stat-value" id="feelsLike">--&deg;C</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">Humidity</span>
+            <span class="stat-value" id="humidity">--%</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">Wind Speed</span>
+            <span class="stat-value" id="windSpeed">-- km/h</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">Visibility</span>
+            <span class="stat-value" id="visibility">-- km</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="brand-mark">&#9679;</span> Lumen
+        <p>Crafted for ApexPlanet Software Pvt. Ltd. &mdash; Web Development Internship, Task 3.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#weather">Weather</a>
+      </div>
+
+      <div class="footer-social">
+        <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">IN</a>
+      </div>
+    </div>
+    <p class="footer-bottom">&copy; <span id="year"></span> Lumen. Built with HTML, CSS &amp; vanilla JavaScript.</p>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">&uarr;</button>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
